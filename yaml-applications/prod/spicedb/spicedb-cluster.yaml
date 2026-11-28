@@ -1,0 +1,42 @@
+# PREREQUISITES:
+#   1. spicedb-operator deployed (yaml-applications/prod/spicedb-operator)
+#   2. kubectl exec -n plannify-2 postgresql-0 -- psql -U <POSTGRES_USER> -d postgres -c 'CREATE DATABASE spicedb'
+#   3. spicedb-secrets sealed secret applied (yaml-applications/prod/secrets/spicedb.yaml)
+# APPLY: kubectl apply -f spicedb-cluster.yaml -n plannify-2
+# Exposes gRPC on "spicedb:50051" and HTTP on "spicedb:8443". Migrations run automatically as a Job.
+apiVersion: authzed.com/v1alpha1
+kind: SpiceDBCluster
+metadata:
+  name: spicedb
+  namespace: plannify-2
+spec:
+  channel: stable
+  version: v1.56.2
+  credentials:
+    datastoreURI:
+      secretName: spicedb-secrets
+      key: SPICEDB_DATASTORE_CONN_URI
+    presharedKey:
+      secretName: spicedb-secrets
+      key: SPICEDB_TOKEN
+  config:
+    datastoreEngine: postgres
+    replicas: 1
+    logLevel: info
+    # admin-api uses the HTTP API (service spicedb:8443)
+    httpEnabled: true
+    extraPodLabels: "role=backend"
+  patches:
+    - kind: Deployment
+      patch:
+        spec:
+          template:
+            spec:
+              containers:
+                - name: spicedb
+                  resources:
+                    requests:
+                      cpu: 50m
+                      memory: 128Mi
+                    limits:
+                      memory: 256Mi

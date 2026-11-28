@@ -1,0 +1,14 @@
+# FROM: https://github.com/bushelpowered/spicedb-operator-chart (recommended by https://authzed.com/docs/spicedb/ops/operator)
+# HELM: helm repo add spicedb-operator-chart https://bushelpowered.github.io/spicedb-operator-chart/
+# HELM: helm repo update
+# TEMPLATE: helm template spicedb-operator spicedb-operator-chart/spicedb-operator --version 2.8.0 --values values.yaml --namespace plannify-2 > manifest.yaml
+# HELM: kubectl apply --server-side -f manifest.yaml -n plannify-2
+
+installCRDs: true
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+  limits:
+    memory: 128Mi

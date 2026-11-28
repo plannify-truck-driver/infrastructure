@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: spicedb-secrets
+  namespace: plannify-2
+type: Opaque
+stringData:
+  SPICEDB_URL: ""
+  SPICEDB_TOKEN: ""
+  SPICEDB_DATASTORE_CONN_URI: ""
