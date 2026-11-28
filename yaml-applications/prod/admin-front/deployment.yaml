@@ -24,7 +24,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/plannify-truck-driver/web-admin-app:0.1.0
+        - image: ghcr.io/plannify-truck-driver/web-admin-app:0.1.1
           name: web-admin-app
           imagePullPolicy: Always
           resources:
