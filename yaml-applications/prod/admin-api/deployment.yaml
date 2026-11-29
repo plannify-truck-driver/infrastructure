@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: admin-api
-          image: ghcr.io/plannify-truck-driver/admin-api:0.1.0
+          image: ghcr.io/plannify-truck-driver/admin-api:0.2.0
           imagePullPolicy: Always
           resources:
             requests:
