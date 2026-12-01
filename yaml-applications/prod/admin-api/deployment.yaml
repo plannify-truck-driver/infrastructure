@@ -77,6 +77,10 @@ spec:
                 secretKeyRef:
                   name: database-secrets
                   key: DATABASE_URL
+            - name: DATABASE_MAX_CONNECTIONS
+              value: "20"
+            - name: DATABASE_MIN_CONNECTIONS
+              value: "2"
             - name: REDIS_URL
               valueFrom:
                 secretKeyRef:
