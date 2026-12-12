@@ -252,6 +252,98 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
+  name: driver-archive-workdays
+  namespace: plannify-2
+spec:
+  schedule: "0 3 1 * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            role: backend
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: job
+              image: ghcr.io/plannify-truck-driver/driver-job:0.8.0
+              args:
+                - "archive-workdays"
+                - "--months-ago"
+                - "$(ARCHIVE_WORKDAYS_AFTER_MONTHS)"
+              resources:
+                requests:
+                  cpu: "100m"
+                  memory: "32Mi"
+                limits:
+                  cpu: "100m"
+                  memory: "64Mi"
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 1000
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: database-secrets
+                      key: DATABASE_URL
+                - name: REDIS_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: database-secrets
+                      key: CACHE_URL
+                - name: S3_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-secrets
+                      key: S3_ACCESS_KEY
+                - name: S3_SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-secrets
+                      key: S3_SECRET_KEY
+                - name: S3_BUCKET_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-secrets
+                      key: S3_BUCKET_NAME
+                - name: S3_ENDPOINT
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-secrets
+                      key: S3_ENDPOINT
+                - name: S3_REGION
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-secrets
+                      key: S3_REGION
+                - name: ARCHIVE_WORKDAYS_AFTER_MONTHS
+                  valueFrom:
+                    configMapKeyRef:
+                      name: application-configuration
+                      key: ARCHIVE_WORKDAYS_AFTER_MONTHS
+                - name: UPTIME_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: uptime-secrets
+                      key: ARCHIVE_WORKDAYS
+          imagePullSecrets:
+            - name: ghcr-secret
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
   name: driver-send-monthly-reports
   namespace: plannify-2
 spec:
