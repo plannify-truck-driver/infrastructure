@@ -21,7 +21,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: job
-              image: ghcr.io/plannify-truck-driver/driver-job:b063aa3a3792d194d16deaa563c9c2eb8ea2832b
+              image: ghcr.io/plannify-truck-driver/driver-job:5ac80e0372d624f2774413a91dbb6e67e83be621
               args: ["delete-garbage"]
               resources:
                 requests:
@@ -134,7 +134,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: job
-              image: ghcr.io/plannify-truck-driver/driver-job:b063aa3a3792d194d16deaa563c9c2eb8ea2832b
+              image: ghcr.io/plannify-truck-driver/driver-job:5ac80e0372d624f2774413a91dbb6e67e83be621
               args: ["generate-documents", "--months-ago", "3"]
               resources:
                 requests:
@@ -247,7 +247,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: job
-              image: ghcr.io/plannify-truck-driver/driver-job:b063aa3a3792d194d16deaa563c9c2eb8ea2832b
+              image: ghcr.io/plannify-truck-driver/driver-job:5ac80e0372d624f2774413a91dbb6e67e83be621
               args: ["send-monthly-reports"]
               resources:
                 requests:
@@ -360,7 +360,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: job
-              image: ghcr.io/plannify-truck-driver/driver-job:b063aa3a3792d194d16deaa563c9c2eb8ea2832b
+              image: ghcr.io/plannify-truck-driver/driver-job:5ac80e0372d624f2774413a91dbb6e67e83be621
               args: ["purge-deactivated-accounts"]
               resources:
                 requests:
@@ -475,7 +475,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: job
-              image: ghcr.io/plannify-truck-driver/driver-job:b063aa3a3792d194d16deaa563c9c2eb8ea2832b
+              image: ghcr.io/plannify-truck-driver/driver-job:5ac80e0372d624f2774413a91dbb6e67e83be621
               args: ["reconcile-documents"]
               resources:
                 requests:
