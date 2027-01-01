@@ -51,7 +51,7 @@ spec:
                   key: DATABASE_URL
       containers:
         - name: driver-api
-          image: ghcr.io/plannify-truck-driver/driver-api:0.8.0
+          image: ghcr.io/plannify-truck-driver/driver-api:0.9.0
           imagePullPolicy: Always
           resources:
             requests:
