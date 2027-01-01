@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: plannify-dev-driver-api
-          image: ghcr.io/plannify-truck-driver/driver-api:7050dbcf8afba1b9406aa4db83498014ba5da626
+          image: ghcr.io/plannify-truck-driver/driver-api:f45d3d83d6bdd64f7a74b6f8ac9784aa3020d5af
           imagePullPolicy: Always
           resources:
             requests:
