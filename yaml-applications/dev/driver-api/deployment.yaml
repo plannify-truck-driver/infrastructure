@@ -24,6 +24,31 @@ spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: database-migrations
+          image: ghcr.io/plannify-truck-driver/common-services:1.1.0
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "32Mi"
+            limits:
+              cpu: "20m"
+              memory: "32Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dev-database-secrets
+                  key: DATABASE_URL
       containers:
         - name: plannify-dev-driver-api
           image: ghcr.io/plannify-truck-driver/driver-api:f45d3d83d6bdd64f7a74b6f8ac9784aa3020d5af
