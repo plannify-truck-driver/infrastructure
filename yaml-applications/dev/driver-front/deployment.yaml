@@ -25,7 +25,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/plannify-truck-driver/web-driver-app:258f2f6d8ad804b1c42f221f410e59b958cb18e3
+        - image: ghcr.io/plannify-truck-driver/web-driver-app:6139ef6cd2452f9e38d134fa94b71ef1cec238fb
           name: plannify-dev-web-driver-app
           imagePullPolicy: Always
           resources:
